@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lenVal = document.getElementById('len-val');
     const liveAccuracy = document.getElementById('live-accuracy');
     const lblUsername = document.getElementById('lbl-username');
+    const penOnlyMode = document.getElementById('pen-only-mode');
     
     // Modals
     const loginModal = document.getElementById('login-modal');
@@ -253,6 +254,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function onDrawStart(e) {
         if (levelCompleted) return;
+        
+        // --- STRICT PEN MODE ---
+        // Si el usuario activó la caja, bloquea dedos manos y palmas 100%. Solo stylus.
+        if (penOnlyMode && penOnlyMode.checked && e.pointerType !== 'pen') {
+            return;
+        }
         
         // --- Palm Rejection ---
         // Si el usuario toca con la mano mientras ya está dibujando...

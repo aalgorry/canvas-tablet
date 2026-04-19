@@ -109,6 +109,10 @@
                     <label for="len-scale">Longitud: <span id="len-val">300</span></label>
                     <input type="range" id="len-scale" min="50" max="5000" value="300" step="50">
                 </div>
+                <div class="control-group" style="flex-direction: row; align-items: center; gap: 8px; margin-left: 10px; background: rgba(59, 130, 246, 0.2); padding: 5px 10px; border-radius: 8px;">
+                    <input type="checkbox" id="pen-only-mode" style="width: 18px; height: 18px;">
+                    <label for="pen-only-mode" style="color: white; font-weight: 600; cursor: pointer;">✏️ Modo Lápiz Estricto</label>
+                </div>
             </div>
             
             <div class="bar-right">
@@ -116,7 +120,10 @@
                     <span class="lbl-precision">Target</span>
                     <span id="live-accuracy">100%</span>
                 </div>
-                <div class="user-badge" id="lbl-username">Jugador</div>
+                <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 5px;">
+                    <div class="user-badge" id="lbl-username">Jugador</div>
+                    <span style="font-size: 0.7rem; color: var(--text-secondary);">v4</span>
+                </div>
             </div>
         </header>
 
