@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport adaptado para móviles/tabletas: impide zoom indeseado y establece scaling básico -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Motor Skills Training - Rulos Aleatorios</title>
+    
+    <!-- Metadatos de la PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <!-- Fuentes modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Modal Inicial: Identificación del Jugador -->
+    <div id="login-modal" class="modal active">
+        <div class="modal-content glass-panel">
+            <h2>Bienvenido</h2>
+            <p>Ingresa tu nombre para registrar la sesión:</p>
+            <input type="text" id="username-input" placeholder="Ej: Aldo" autocomplete="off">
+            <button id="btn-start" class="btn-primary">Comenzar</button>
+        </div>
+    </div>
+
+    <!-- Modal de Resultados/Fin de Nivel -->
+    <div id="result-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <h2>¡Recorrido Completado! 🎉</h2>
+            <div id="result-stats" class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">Precisión</span>
+                    <span id="res-accuracy" class="stat-value">100%</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Tiempo</span>
+                    <span id="res-time" class="stat-value">0.0s</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Velocidad</span>
+                    <span id="res-speed" class="stat-value">0 pts/s</span>
+                </div>
+            </div>
+            <div class="score-display">
+                <span class="stat-label">Puntaje Global</span>
+                <span id="res-score" class="score-value">0</span>
+            </div>
+            <button id="btn-next-level" class="btn-primary">Siguiente Desafío</button>
+            <button id="btn-close-result" class="btn-secondary">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal de Historial -->
+    <div id="history-modal" class="modal">
+        <div class="modal-content glass-panel history-panel">
+            <div class="history-header">
+                <h2>🏆 Historial de Intentos</h2>
+                <button id="btn-close-history" class="btn-icon">✖</button>
+            </div>
+            <div class="table-container">
+                <table id="history-table">
+                    <thead>
+                        <tr>
+                            <th>Jugador</th>
+                            <th>Fecha</th>
+                            <th>Long.</th>
+                            <th>Tol.</th>
+                            <th>Prec.</th>
+                            <th>Tiempo</th>
+                            <th class="sortable" id="sort-score">Puntaje ▼</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <!-- Llenado dinámico -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="history-footer">
+                <button id="btn-clear-history" class="btn-danger">Vaciar Historial</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interfaz Principal -->
+    <div class="app-container">
+        
+        <!-- Header / Controles -->
+        <header class="top-bar glass-panel">
+            <div class="bar-left">
+                <button id="btn-draw" class="btn-action">✍️ Dibujar Nuevo</button>
+                <button id="btn-history" class="btn-action">📋 Historial</button>
+            </div>
+            
+            <div class="bar-center">
+                <div class="control-group">
+                    <label for="tol-scale">Tolerancia: <span id="tol-val">40</span>px</label>
+                    <input type="range" id="tol-scale" min="5" max="150" value="40">
+                </div>
+                <div class="control-group">
+                    <label for="len-scale">Longitud: <span id="len-val">300</span></label>
+                    <input type="range" id="len-scale" min="50" max="5000" value="300" step="50">
+                </div>
+            </div>
+            
+            <div class="bar-right">
+                <div class="live-score">
+                    <span class="lbl-precision">Target</span>
+                    <span id="live-accuracy">100%</span>
+                </div>
+                <div class="user-badge" id="lbl-username">Jugador</div>
+            </div>
+        </header>
+
+        <!-- Contenedor del Lienzo -->
+        <main class="canvas-container" id="canvas-container">
+            <canvas id="game-canvas"></canvas>
+            
+            <!-- Indicador visual de feedback rojo/verde -->
+            <div id="feedback-overlay"></div>
+        </main>
+        
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script>
+        // Registro simple del Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').then(reg => {
+                    console.log('ServiceWorker registered', reg.scope);
+                }).catch(err => {
+                    console.log('ServiceWorker fail', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
