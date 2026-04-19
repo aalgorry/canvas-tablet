@@ -26,6 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Game Physics & State
     let blueLinePoints = [];
     let isDrawing = false;
+    let activePointerId = null;
+    let activePointerType = null;
     let lastX = 0, lastY = 0;
     
     let pointsTotal = 0;
@@ -252,7 +254,28 @@ document.addEventListener('DOMContentLoaded', () => {
     function onDrawStart(e) {
         if (levelCompleted) return;
         
+        // --- Palm Rejection ---
+        // Si el usuario toca con la mano mientras ya está dibujando...
+        if (isDrawing) {
+            if (activePointerType === 'pen') {
+                return; // El lápiz tiene control absoluto, ignoramos la palma.
+            } else if (e.pointerType === 'pen') {
+                // Si estaba registrando la palma y de pronto toca el lápiz, el lápiz "roba" el control.
+            } else {
+                return; // Es otro dedo o palma, ignorar.
+            }
+        }
+        // Si no es un lápiz, revisamos si el dispositivo reporta un área de toque gigante (suele ser la palma)
+        // En tablets, un toque normal tiene un width/height pequeño (ej: < 30)
+        // Si es la palma pura de golpe, width y height suelen ser grandes. Lo ignoramos.
+        if (e.pointerType !== 'pen' && (e.width > 50 || e.height > 50)) {
+            return;
+        }
+
+        activePointerId = e.pointerId;
+        activePointerType = e.pointerType;
         isDrawing = true;
+        
         const pos = getMousePos(e);
         
         if (!startTime) {
@@ -292,6 +315,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function onDrawMotion(e) {
         if (!isDrawing || levelCompleted) return;
         
+        // Bloquear toques adicionales o palmas
+        if (e.pointerId !== activePointerId) return;
+        
         const pos = getMousePos(e);
         
         if (Math.abs(pos.x - lastX) >= 2 || Math.abs(pos.y - lastY) >= 2) {
@@ -314,8 +340,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function onDrawRelease() {
+    function onDrawRelease(e) {
+        if (e.pointerId !== activePointerId) return; // Ignore other fingers/palm letting go
+        
         isDrawing = false;
+        activePointerId = null;
+        activePointerType = null;
         overlay.className = '';
     }
 

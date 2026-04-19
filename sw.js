@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rulos-pwa-v2';
+const CACHE_NAME = 'rulos-pwa-v3';
 const urlsToCache = [
   './',
   './index.html',
